@@ -1,0 +1,5 @@
+# train: C:/Users/31441/Desktop/RUIKAN/Soldier_identification/datasets/images/train
+# val: C:/Users/31441/Desktop/RUIKAN/Soldier_identification/datasets/images/val
+
+nc: 3  # 类别数
+names: ['black_soldier', 'red_soldier', 'blue_soldier']  # 类别名称

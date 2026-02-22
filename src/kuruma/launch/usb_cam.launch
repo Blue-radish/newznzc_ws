@@ -1,0 +1,23 @@
+<launch>
+    <!-- 启动 USB 摄像头节点 -->
+    <node name="usb_cam" pkg="usb_cam" type="usb_cam_node" output="screen">
+        <param name="video_device" value="/dev/video0" />
+        <param name="image_width" value="640" />
+        <param name="image_height" value="480" />
+        <param name="pixel_format" value="yuyv" />
+        <param name="camera_frame_id" value="usb_cam" />
+        <param name="io_method" value="mmap"/>
+    </node>
+    
+    <!-- 使用 image_view 保存图像 -->
+    <node name="image_saver" pkg="image_view" type="image_saver" output="screen">
+        <!-- 订阅来自 USB 摄像头的图像话题 -->
+        <remap from="image" to="/usb_cam/image_raw"/>
+        
+        <!-- 指定保存路径 -->
+        <param name="filename_format" value="/home/mowen/1majiaqi_dir/src/send_yolo_pkg/src/img.jpg" />
+
+        <!-- 设置保存图像的频率（单位：Hz） -->
+        <param name="save_image_rate" value="5.0" />
+    </node>
+</launch>

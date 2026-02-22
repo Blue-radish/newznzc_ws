@@ -1,0 +1,16 @@
+<launch>
+    <!-- 启动 roscore -->
+    <node pkg="roslaunch" type="roscore" name="roscore" output="screen"/>
+
+    <!-- 启动 newt.py 脚本 -->
+    <node pkg="car_bringup" type="newt.py" name="newt_node" output="screen" />
+
+    <!-- 启动 usb_cam.launch -->
+    <include file="$(find kuruma)/launch/usb_cam.launch" />
+
+    <!-- 启动 nav_c.launch -->
+    <include file="$(find nav_demo)/launch/nav777.launch" />
+
+    <!-- 启动 sendgoal.py 脚本 -->
+    <!--node pkg="kuruma" type="sendgoal.py" name="sendgoal_node" output="screen" /-->
+</launch>
